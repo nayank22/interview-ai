@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Corporate Interview Coach</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>AI Corporate Interview Coach</h1>
+        <p>Master your non-verbals and ace your niche role interviews</p>
+    </header>
+
+    <main>
+        <section id="setup-section" class="card">
+            <h2>1. Setup Profile</h2>
+            <form id="resume-form">
+                <label for="role-select">Target Role:</label>
+                <select id="role-select" name="role">
+                    <option value="general">General</option>
+                    <option value="software_engineer">Software Engineer</option>
+                    <option value="product_manager">Product Manager</option>
+                    <option value="data_scientist">Data Scientist</option>
+                </select>
+                
+                <label for="resume-upload">Upload Resume (PDF/DOCX):</label>
+                <input type="file" id="resume-upload" name="resume" accept=".pdf,.doc,.docx" required>
+                <button type="submit">Analyze Profile & Generate Plan</button>
+            </form>
+            <div id="progress-plan-container" class="hidden">
+                <h3>Personalized Progress Plan</h3>
+                <ul id="progress-plan-list"></ul>
+            </div>
+        </section>
+
+        <section id="interview-section" class="card hidden">
+            <h2>2. Mock Interview Session</h2>
+            
+            <div class="interview-layout">
+                <div class="video-container">
+                    <video id="webcam-video" autoplay muted playsinline></video>
+                    <button id="start-interview-btn" class="primary-btn">Start Interview</button>
+                    <button id="stop-interview-btn" class="danger-btn hidden">Stop Session</button>
+                </div>
+                
+                <div class="feedback-panel">
+                    <div class="question-box">
+                        <h3>Current Question:</h3>
+                        <p id="current-question">Click "Start Interview" to begin.</p>
+                    </div>
+                    
+                    <div class="live-feedback">
+                        <h3>Live AI Feedback</h3>
+                        
+                        <div class="feedback-item">
+                            <h4>Body Posture</h4>
+                            <div class="score-bar"><div id="posture-score-fill" class="fill" style="width: 0%;"></div></div>
+                            <p id="video-feedback" class="feedback-text">Waiting for video stream...</p>
+                        </div>
+                        
+                        <div class="feedback-item">
+                            <h4>Speech Tone</h4>
+                            <p>Status: <span id="tone-status" class="badge">N/A</span></p>
+                            <p id="audio-feedback" class="feedback-text">Waiting for audio stream...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
